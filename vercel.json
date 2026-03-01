@@ -1,6 +1,6 @@
 {
   "env": {
-    "QWEN_API_KEY": "@qwen-api-key",
+    "QWEN_API_KEY":"__REDACTED__",
     "QWEN_API_URL": "https://dashscope.aliyuncs.com/compatible-mode/v1"
   },
   "buildCommand": "npm run build",
