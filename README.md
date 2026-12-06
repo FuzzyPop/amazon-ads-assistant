@@ -81,22 +81,52 @@ The operator only needs to download the file and upload it directly to the Amazo
 
 ---
 
-## Project Status
+## 界面预览
 
-This is an MVP (Minimum Viable Product) project for the Amazon Ad Semantic Smart Push Workflow.
+![界面](./docs/screenshot.png)
 
-### Tech Stack
+## 快速开始
 
-- **Frontend**: React/Next.js + TypeScript + Tailwind CSS
-- **State Management**: Zustand (with LocalStorage persistence)
-- **CSV Processing**: Papa Parse
-- **AI**: LLM integration (OpenAI API)
-
-### Getting Started
+**前置要求**：Node.js 18+（推荐 20+）。
 
 ```bash
 npm install
+
+# 可选：配置真实模型。不配置也能完整体验流程（接口返回模拟结果）
+cp .env.example .env.local
+# 编辑 .env.local，填入 QWEN_API_KEY
+
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to use the application.
+打开 <http://localhost:3001>。端口由 `package.json` 固定为 **3001**。
+
+### 环境变量
+
+| 变量 | 必填 | 说明 |
+| --- | --- | --- |
+| `QWEN_API_KEY` | 否 | 阿里云百炼（DashScope）密钥；未配置时 `/api/analyze` 返回模拟结果 |
+| `QWEN_API_URL` | 否 | 默认 `https://dashscope.aliyuncs.com/compatible-mode/v1`，可换成任意 OpenAI 兼容网关 |
+
+> 密钥只从环境变量读取，仓库里不保存任何密钥。`.env.local` 已被 `.gitignore` 忽略。
+
+## 技术栈
+
+- **前端**：Next.js 14（App Router）+ TypeScript + Tailwind CSS + Radix UI
+- **状态管理**：Zustand（LocalStorage 持久化）
+- **CSV 处理**：Papa Parse
+- **AI**：阿里云百炼（Qwen）/ 任意 OpenAI 兼容接口
+
+## 项目结构
+
+```
+src/
+├── app/
+│   ├── page.tsx              # 四步向导：上下文 → 上传报表 → 分析 → 诊断结果
+│   └── api/analyze/route.ts  # 语义分析接口（无 key 时返回模拟结果）
+├── components/               # UI 与业务组件
+└── lib/                      # 工具函数
+docs/
+└── screenshot.png            # 界面截图
+```
+

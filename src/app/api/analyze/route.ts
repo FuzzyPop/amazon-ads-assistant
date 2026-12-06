@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const QWEN_API_KEY = process.env.QWEN_API_KEY || "__REDACTED__";
+// 密钥只从环境变量读取；未配置时接口返回模拟结果，仓库里不保存任何密钥
+const QWEN_API_KEY = process.env.QWEN_API_KEY ?? "";
 const QWEN_API_URL = process.env.QWEN_API_URL || "https://dashscope.aliyuncs.com/compatible-mode/v1";
 
 interface AnalyzeRequest {
@@ -80,6 +81,15 @@ export async function POST(request: NextRequest) {
         { error: "No keywords provided" },
         { status: 400 }
       );
+    }
+
+    // 未配置密钥时走模拟数据，保证 UI 可直接体验
+    if (!QWEN_API_KEY) {
+      return NextResponse.json({
+        results: generateMockResults(keywords),
+        isMock: true,
+        message: "未配置 QWEN_API_KEY，已返回模拟结果；配置 .env.local 后可调用真实模型",
+      });
     }
 
     // 构建产品信息描述
